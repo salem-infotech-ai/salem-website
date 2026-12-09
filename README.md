@@ -1,5 +1,5 @@
-# Salem Infotech website: redesign preview
+# Salem Infotech website
 
-Built pages of a redesign preview of the Salem Infotech website. This is not the live company site; the live site is https://saleminfotech.com.
+Built pages of the Salem Infotech website. Static HTML, CSS and images only.
 
-Static HTML, CSS and images only. The files here are generated; changes are made in the source and published again.
+The files here are generated; changes are made in the source and published again.
