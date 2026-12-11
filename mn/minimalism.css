@@ -287,3 +287,52 @@ html.menu-open { overflow: hidden; }
 /* Hero: buttons sit at the start edge, under the support line (Vignesh, artifact comment 2026-12-09). */
 .hero__row { flex-direction: column; align-items: flex-start; gap: var(--space-8); }
 .hero__sub { max-width: 60ch; }
+
+/* ---------- Review of 2026-12-11 (v35) ---------- */
+/* D1: the skip link sits above the sticky header and has readable text. */
+.mn-skip { z-index: calc(var(--z-sticky) + 1); }
+.mn-root a.mn-skip { color: var(--ink-inverse); text-decoration: none; }
+/* D17: one focus ring for every element: 2px accent with a 2px gap; white on the hero photo. */
+.mn-root :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mn-root .hero a.hero-link:focus-visible { outline-color: var(--neutral-0); }
+@media (max-width: 1279px) { .mn-root .hero a.hero-svc__item:focus-visible { outline-color: var(--neutral-0); } }
+/* "To confirm" markers: facts the company still has to supply, shown in place on the page. */
+mark.tbc { background: var(--accent-subtle); color: var(--ink); border: 1px dashed var(--accent); border-radius: var(--radius-sm); padding: 0 var(--space-1); font: inherit; font-weight: 500; font-size: 0.875em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+/* D6: on phones the numbers sit two by two and the logos three per row. */
+.stats { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+@media (min-width: 1024px) { .stats { grid-template-columns: repeat(4, 1fr); gap: var(--space-6); } }
+@media (max-width: 479px) { .stats .mn-stat__value { font-size: 32px; line-height: 40px; } }
+/* D8: logo walls as centred rows, so a short last row looks intended. */
+.logos { display: flex; flex-wrap: wrap; justify-content: center; --logo-cols: 3; gap: var(--space-3); }
+.logos li { box-sizing: border-box; flex: 0 0 calc((100% - (var(--logo-cols) - 1) * var(--space-3)) / var(--logo-cols)); min-width: 0; }
+@media (max-width: 767px) { .logos li { height: 72px; padding: var(--space-2); } .logos img { max-height: 44px; } .logos img.logo--tall { max-height: 56px; } }
+@media (min-width: 768px) { .logos { --logo-cols: 4; gap: var(--space-4); } .logos li { flex-basis: calc((100% - (var(--logo-cols) - 1) * var(--space-4)) / var(--logo-cols)); } }
+@media (min-width: 1024px) { .logos { --logo-cols: 6; } }
+@media (min-width: 1280px) { .logos--7 { --logo-cols: 7; } }
+/* D7: plain columns and lists in place of rows of boxes. */
+.plain-col { display: grid; gap: var(--space-3); align-content: start; padding-top: var(--space-4); border-top: 1px solid var(--border-strong); }
+.rule-list { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr; }
+.rule-list li { display: grid; gap: var(--space-1) var(--space-8); padding-block: var(--space-4); border-top: 1px solid var(--border); }
+.rule-list li:last-child { border-bottom: 1px solid var(--border); }
+@media (min-width: 768px) { .rule-list li { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); align-items: baseline; } }
+/* D12: tap targets on phones; a contact icon in the phone header. */
+@media (max-width: 767px) {
+  .mn-root a.footer-link { min-height: var(--touch-target); }
+  .footer-legal { gap: var(--space-2) var(--space-6); flex-wrap: wrap; }
+  .mn-root a.hero-link { display: flex; align-items: center; justify-content: center; min-height: var(--touch-target); }
+}
+.topbar-contact-icon { display: none; }
+@media (max-width: 479px) { .mn-root a.topbar-contact-icon { display: inline-flex; color: var(--ink); } }
+/* D13: language picker in the header (opens downwards; the footer one opens upwards). */
+.lang--top .lang__trigger { height: var(--control-sm, 32px); padding-inline: var(--space-2); color: var(--ink-muted); }
+.navdrop__panel.lang__panel { min-width: 200px; }
+.lang--top .navdrop__panel.lang__panel { top: calc(100% + var(--space-1)); bottom: auto; transform: translate3d(0, -4px, 0); }
+.lang--top .navdrop__panel.lang__panel.is-open { transform: translate3d(0, 0, 0); }
+@media (max-width: 1023px) { .lang--top { display: none; } } /* phones and tablets: the language list is in the menu */
+/* D14: Arabic text in Noto Sans Arabic (self-hosted), Latin names stay in Figtree. */
+@font-face { font-family: "Noto Sans Arabic"; font-weight: 400; font-style: normal; font-display: swap; src: url(../assets/fonts/noto-sans-arabic-arabic-400-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Noto Sans Arabic"; font-weight: 500; font-style: normal; font-display: swap; src: url(../assets/fonts/noto-sans-arabic-arabic-500-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+@font-face { font-family: "Noto Sans Arabic"; font-weight: 600 700; font-style: normal; font-display: swap; src: url(../assets/fonts/noto-sans-arabic-arabic-600-normal.woff2) format("woff2"); unicode-range: U+0600-06FF, U+0750-077F, U+0870-088E, U+0890-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC; }
+:root[lang="ar"] { --font-sans: Figtree, "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", system-ui, sans-serif; }
+/* D3: product page head: logo above, product name as the text title. */
+p.product-logo { margin-bottom: var(--space-2); }
