@@ -410,3 +410,8 @@ p.product-logo { margin-bottom: var(--space-2); }
 .hero-svc__text { padding-inline-end: 0; }
 .card-link__corner { position: static; justify-content: flex-start; margin-top: var(--space-4); }
 .card-link .card-text { padding-inline-end: 0; }
+
+/* v65 (his chat note, 14 Dec): the "What we do" cards all have the same height at every screen width: every row is as tall as the tallest card, the arrow stays at the bottom. */
+.hero-svc { grid-auto-rows: 1fr; }
+.mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item, .mn-root a.hero-svc__item, .hero-svc li:last-child a.hero-svc__item { height: 100%; box-sizing: border-box; align-items: start; grid-template-rows: auto auto 1fr auto; }
+@media (max-width: 767px) { .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item { grid-template-rows: auto 1fr auto; } }
