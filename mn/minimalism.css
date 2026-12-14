@@ -402,3 +402,11 @@ p.product-logo { margin-bottom: var(--space-2); }
 .logos li.logos__mark { flex-direction: column; gap: var(--space-1); font: var(--font-text-sm); font-size: 11px; line-height: 14px; font-weight: 500; color: var(--neutral-900, #111); text-align: center; }
 .logos li.logos__mark img { max-height: 36px; }
 @media (max-width: 767px) { .logos li.logos__mark { font-size: 9px; line-height: 11px; } .logos li.logos__mark img { max-height: 24px; } }
+
+/* v61 (his review comment, 14 Dec): on every card the arrow sits at the bottom left (right in Arabic), on its own line after the text.
+   Applies to the five "What we do" cards and the product card, at every width. Replaces the corner placement of v54 and v55. */
+.mn-root a.hero-svc__item, .hero-svc li:last-child a.hero-svc__item, .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item { grid-template-columns: 1fr; }
+.hero-svc__item > svg:last-child { position: static; grid-row: auto; grid-column: 1; justify-self: start; align-self: end; margin-top: var(--space-2); }
+.hero-svc__text { padding-inline-end: 0; }
+.card-link__corner { position: static; justify-content: flex-start; margin-top: var(--space-4); }
+.card-link .card-text { padding-inline-end: 0; }
