@@ -489,3 +489,10 @@ p.product-logo { margin-bottom: var(--space-2); }
 /* v69 (his iPhone screenshot, 14 Dec): on large phones the statement stopped at 640px and "What we do" peeked in under the browser bar.
    The statement now fills the visible screen on every phone (cap raised to 880px, only for very tall test windows). */
 @media (max-width: 768px) { .vh__lead { min-height: min(var(--vh-h), 880px); } .vh__bg { height: min(100svh, 936px); } }
+
+/* v71 (his iPhone test, 14 Dec): Safari on new iPhones draws the page behind its floating bar, so the white section showed there.
+   The photo now runs to the full screen height (lvh, bars hidden); the text and buttons stay above the bar (padding = lvh - svh). */
+@media (max-width: 768px) {
+  .vh__lead { min-height: min(calc(100lvh - var(--topbar-height)), 880px); padding-bottom: calc(var(--space-8) + 100lvh - 100svh); }
+  .vh__bg { height: min(100lvh, 936px); }
+}
