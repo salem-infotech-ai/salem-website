@@ -1,0 +1,3 @@
+Plus Jakarta Sans. Copyright 2020 The Plus Jakarta Sans Project Authors (https://github.com/tokotype/PlusJakartaSans).
+Licensed under the SIL Open Font License, Version 1.1: https://openfontlicense.org
+The file plus-jakarta-sans-wordmark-700.woff2 holds only the bold letters of "salem infotech", taken from Google Fonts.

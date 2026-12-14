@@ -358,7 +358,9 @@ p.product-logo { margin-bottom: var(--space-2); }
 @media (min-width: 768px) { .hero-svc__item > svg:last-child { justify-self: end; } }
 
 /* v44: the company name as a lowercase wordmark in the site's own typeface (logo option E, chosen 14 Dec) */
-.mn-root .brand-word { font-family: var(--font-sans); font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.03em; }
+/* v46: wordmark in Plus Jakarta Sans bold (his pick, 14 Dec). The font file holds only the letters of "salem infotech". */
+@font-face { font-family: "Salem Wordmark"; font-weight: 700; font-style: normal; font-display: swap; src: url(../assets/fonts/plus-jakarta-sans-wordmark-700.woff2) format("woff2"); }
+.mn-root .brand-word { font-family: "Salem Wordmark", var(--font-sans); font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.03em; word-spacing: 0.1em; }
 
 /* v45: a section that continues the page heading above it: no rule, no extra space on top (About page, review comment of 14 Dec). */
 .section.section--join { border-top: 0; padding-top: 0; }
