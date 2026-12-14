@@ -367,3 +367,4 @@ p.product-logo { margin-bottom: var(--space-2); }
 
 /* v45: a section that continues the page heading above it: no rule, no extra space on top (About page, review comment of 14 Dec). */
 .section.section--join { border-top: 0; padding-top: 0; }
+.section.section--first { border-top: 0; }
