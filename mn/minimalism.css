@@ -356,3 +356,6 @@ p.product-logo { margin-bottom: var(--space-2); }
 
 /* v42: the diagonal arrow sits at the far side of each "What we do" card (right; left in Arabic) */
 @media (min-width: 768px) { .hero-svc__item > svg:last-child { justify-self: end; } }
+
+/* v44: the company name as a lowercase wordmark in the site's own typeface (logo option E, chosen 14 Dec) */
+.mn-root .brand-word { font-family: var(--font-sans); font-weight: 700; font-size: 22px; line-height: 28px; letter-spacing: -0.03em; }
