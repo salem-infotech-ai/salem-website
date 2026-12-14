@@ -415,3 +415,9 @@ p.product-logo { margin-bottom: var(--space-2); }
 .hero-svc { grid-auto-rows: 1fr; }
 .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item, .mn-root a.hero-svc__item, .hero-svc li:last-child a.hero-svc__item { height: 100%; box-sizing: border-box; align-items: start; grid-template-rows: auto auto 1fr auto; }
 @media (max-width: 767px) { .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item { grid-template-rows: auto 1fr auto; } }
+
+/* v66 (his iPhone screenshot, 14 Dec): on phones the headline never breaks inside a phrase ("Enterprise-" / "Focused."); each phrase is one line and the size follows the screen width. */
+@media (max-width: 767px) {
+  .hero__title .nb { display: block; white-space: nowrap; }
+  .hero__title, [lang="ar"] .hero__title { font-size: min(2.75rem, 9.6vw); line-height: 1.1; text-wrap: wrap; }
+}
