@@ -348,3 +348,8 @@ p.product-logo { margin-bottom: var(--space-2); }
 
 /* v39: "Learn more" text link at the foot of a card */
 .card-link__more { align-items: center; gap: var(--space-2); color: var(--accent); font-weight: 500; }
+
+/* v40: "What we do" above the home cards is a real section heading (was a 12px label) */
+.hero-svc__label { font: var(--font-h2); letter-spacing: var(--tracking-h2); }
+.hero-svc { margin-top: var(--space-6); }
+@media (max-width: 767px) { .hero-svc__label { font: var(--font-h3); letter-spacing: var(--tracking-h3); } .hero-svc { margin-top: var(--space-4); } }
