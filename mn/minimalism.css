@@ -387,3 +387,13 @@ p.product-logo { margin-bottom: var(--space-2); }
    and the MedForce card uses the same arrow in place of "Learn more". */
 @media (max-width: 767px) { .hero-svc__item > svg:last-child { align-self: end; } }
 .card-link__corner { justify-content: flex-end; margin-top: var(--space-4); color: var(--ink); }
+
+/* v55 (his chat note, 14 Dec): the corner arrow takes no row of its own. It sits in the bottom corner beside the last line of text, so the cards are only as tall as their text. */
+.mn-root a.hero-svc__item, .mn-root a.card-link { position: relative; }
+@media (min-width: 768px) {
+  .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item, .mn-root a.hero-svc__item, .hero-svc li:last-child a.hero-svc__item { grid-template-rows: auto auto 1fr; min-height: 0; }
+  .hero-svc__item > svg:last-child { position: absolute; inset-block-end: var(--space-5); inset-inline-end: var(--space-5); }
+  .hero-svc__text { padding-inline-end: var(--space-6); }
+}
+.card-link__corner { position: absolute; inset-block-end: var(--space-6); inset-inline-end: var(--space-6); margin: 0; }
+.card-link .card-text { padding-inline-end: var(--space-8); }
