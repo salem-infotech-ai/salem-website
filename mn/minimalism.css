@@ -410,3 +410,7 @@ p.product-logo { margin-bottom: var(--space-2); }
 .hero-svc__text { padding-inline-end: 0; }
 .card-link__corner { position: static; justify-content: flex-start; margin-top: var(--space-4); }
 .card-link .card-text { padding-inline-end: 0; }
+
+/* v63: the numbers sit in the hero, between the headline and "What we do". */
+.hero { grid-template-rows: auto auto auto; }
+.hero-stats .mn-card { background: var(--neutral-0); }
