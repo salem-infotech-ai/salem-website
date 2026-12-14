@@ -345,3 +345,6 @@ p.product-logo { margin-bottom: var(--space-2); }
 .logos + p { margin-top: var(--space-4); }
 [dir="rtl"] .hero__title[dir="ltr"] { text-align: right; }
 .grid + p { margin-top: var(--space-6); }
+
+/* v39: "Learn more" text link at the foot of a card */
+.card-link__more { align-items: center; gap: var(--space-2); color: var(--accent); font-weight: 500; }
