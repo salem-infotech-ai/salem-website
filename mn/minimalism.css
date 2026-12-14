@@ -353,3 +353,6 @@ p.product-logo { margin-bottom: var(--space-2); }
 .hero-svc__label { font: var(--font-h2); letter-spacing: var(--tracking-h2); }
 .hero-svc { margin-top: var(--space-6); }
 @media (max-width: 767px) { .hero-svc__label { font: var(--font-h3); letter-spacing: var(--tracking-h3); } .hero-svc { margin-top: var(--space-4); } }
+
+/* v42: the diagonal arrow sits at the far side of each "What we do" card (right; left in Arabic) */
+@media (min-width: 768px) { .hero-svc__item > svg:last-child { justify-self: end; } }
