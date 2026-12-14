@@ -496,3 +496,10 @@ p.product-logo { margin-bottom: var(--space-2); }
   .vh__lead { min-height: min(calc(100lvh - var(--topbar-height)), 880px); padding-bottom: calc(var(--space-8) + 100lvh - 100svh); }
   .vh__bg { height: min(100lvh, 936px); }
 }
+
+/* v72 (his Safari screenshot after v71): Safari still showed about 60px of white below its floating bar, because the page is drawn
+   lower than the height Safari reports. The photo now runs 80px past the reported screen height; the text keeps its place. */
+@media (max-width: 768px) {
+  .vh__lead { min-height: min(calc(100lvh - var(--topbar-height) + 80px), 960px); padding-bottom: calc(var(--space-8) + 100lvh - 100svh + 80px); }
+  .vh__bg { height: min(calc(100lvh + 80px), 1016px); }
+}
