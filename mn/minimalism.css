@@ -397,3 +397,8 @@ p.product-logo { margin-bottom: var(--space-2); }
 }
 .card-link__corner { position: absolute; inset-block-end: var(--space-6); inset-inline-end: var(--space-6); margin: 0; }
 .card-link .card-text { padding-inline-end: var(--space-8); }
+
+/* v59: a client with only the state mark: mark above, name below. */
+.logos li.logos__mark { flex-direction: column; gap: var(--space-1); font: var(--font-text-sm); font-size: 11px; line-height: 14px; font-weight: 500; color: var(--neutral-900, #111); text-align: center; }
+.logos li.logos__mark img { max-height: 36px; }
+@media (max-width: 767px) { .logos li.logos__mark { font-size: 9px; line-height: 11px; } .logos li.logos__mark img { max-height: 24px; } }
