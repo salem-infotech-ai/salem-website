@@ -368,3 +368,17 @@ p.product-logo { margin-bottom: var(--space-2); }
 /* v45: a section that continues the page heading above it: no rule, no extra space on top (About page, review comment of 14 Dec). */
 .section.section--join { border-top: 0; padding-top: 0; }
 .section.section--first { border-top: 0; }
+
+/* v53 (his comment, 14 Dec): "What we do" services are cards on tablet and mobile too, like the product card. */
+@media (max-width: 1279px) {
+  .hero-svc { gap: var(--space-4); }
+  .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item { padding: var(--space-5) var(--space-6); background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--ink); }
+  .mn-root .hero a.hero-svc__item:hover, .mn-root .hero a.hero-svc__item:active { background: var(--accent-subtle); border-color: var(--accent); }
+  .hero .hero-svc__text { display: block; color: var(--ink-muted); }
+}
+@media (min-width: 768px) and (max-width: 1279px) {
+  .hero-svc { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-6); }
+  .mn-root .hero a.hero-svc__item, .hero .hero-svc li:last-child a.hero-svc__item { grid-template-columns: 1fr; grid-template-rows: auto auto 1fr auto; align-items: start; gap: var(--space-3); min-height: 176px; padding: var(--space-6); }
+  .hero-svc__item > svg:first-child { display: block; }
+  .hero-svc__item > svg:last-child { grid-row: auto; grid-column: auto; align-self: end; }
+}
