@@ -158,6 +158,8 @@
   .vh--b .vh__lead .wrap, .vh--e .vh__lead .wrap { padding-inline-start: max(var(--space-6), calc((100vw - 1136px) / 2)); }
   .vh--b .vh__svc .wrap, .vh--e .vh__svc .wrap { padding-inline-end: max(var(--space-6), calc((100vw - 1136px) / 2)); }
 }
+/* A on very tall windows: the statement screen never grows beyond a real phone's height; photo shows the racks */
+@media (max-width: 1023px) { .vh--a .vh__lead { min-height: min(var(--vh-h), 640px); } .vh--a .vh__bg { height: min(100svh, 696px); object-position: 78% center; } }
 </style></head>
 <body class="mn-root">
 <a class="mn-skip" href="#main">Skip to content</a>
