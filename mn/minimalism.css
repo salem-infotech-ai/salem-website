@@ -523,7 +523,7 @@ p.product-logo { margin-bottom: var(--space-2); }
   opacity: 0; animation: rl-a 9s ease-in-out infinite both; will-change: opacity; }
 .vh__lights .rl-b { animation-name: rl-b; animation-direction: alternate; }
 .vh__lights.is-paused i { animation-play-state: paused; }
-/* a: on most of the time, now and then fades out and back.  b: slow breathing between bright and dim. */
+/* a: on most of the time, now and then fades out and back.  b: breathing between bright and dim. Each cycle lasts 3 to 5 seconds. */
 @keyframes rl-a { 0%, 56% { opacity: 0; } 68%, 84% { opacity: 1; } 100% { opacity: 0; } }
 @keyframes rl-b { 0% { opacity: 0; } 100% { opacity: .85; } }
 @media (prefers-reduced-motion: reduce) { .vh__lights { display: none; } }
