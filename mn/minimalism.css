@@ -510,30 +510,28 @@ p.product-logo { margin-bottom: var(--space-2); }
 .ext-toast .mn-toast__message { padding-top: 2px; }
 .ext-toast__bar { display: flex; align-items: center; gap: var(--space-1); flex: none; }
 
-/* v82-v84: rack lights on the home page photo go off and on (layer built by site.js from assets/hero/lights.js).
-   Per light: a soft cover in the colour of the rack around it (i: shown = light off), and a glow in the light's own
-   colour added on top (b: shown = light brighter than in the photo). They run in opposite phase, so a light swings
-   from dark to bright. The layer sits between the photo and the dark veil, so it is dimmed like the photo. */
+/* v82-v85: rack lights on the home page photo (layer built by site.js from assets/hero/lights.js).
+   Per light, a soft cover in the colour of the rack around it: cover shown = light off, cover gone = the photo's own
+   light. Most lights flicker in quick irregular bursts like disk and network activity lights (p1-p4); about one in five
+   breathes slowly like a status light (b). Each light has its own speed and start. The layer sits between the photo and
+   the dark veil, so it is dimmed like the photo. */
 .vh__lights { position: absolute; left: 0; top: 0; z-index: -2; overflow: hidden; pointer-events: none; }
 .vh__lights-layer { position: absolute; width: calc(2560px * var(--s)); height: calc(1440px * var(--s)); }
 [dir="rtl"] .vh__lights-layer { transform: scaleX(-1); }
-.vh__lights i, .vh__lights b { position: absolute; display: block; opacity: 0; will-change: opacity;
-  animation: rl-a 4s ease-in-out infinite both; }
-.vh__lights i {
+.vh__lights i { position: absolute; display: block; opacity: 0; will-change: opacity;
   left: calc((var(--x) - 5) * var(--s) * 1px); top: calc((var(--y) - 5) * var(--s) * 1px);
   width: calc((var(--w) + 10) * var(--s) * 1px); height: calc((var(--h) + 10) * var(--s) * 1px);
-  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%); }
-.vh__lights b {
-  left: calc((var(--x) - 6) * var(--s) * 1px); top: calc((var(--y) - 6) * var(--s) * 1px);
-  width: calc((var(--w) + 12) * var(--s) * 1px); height: calc((var(--h) + 12) * var(--s) * 1px);
-  background: radial-gradient(closest-side, #fff 0%, var(--c) 22%, rgb(40 120 255 / .75) 42%, rgb(30 100 255 / .25) 70%, transparent 100%);
-  mix-blend-mode: screen; animation-name: rl-ga; }
-.vh__lights i.rl-b { animation-name: rl-b; animation-direction: alternate; }
-.vh__lights b.rl-b { animation-name: rl-gb; animation-direction: alternate; }
-.vh__lights.is-paused i, .vh__lights.is-paused b { animation-play-state: paused; }
-/* a: bright, fades to dark, rests, comes back.  b: breathes from dark to bright and back. Each cycle lasts 3 to 5 seconds. */
-@keyframes rl-a  { 0%, 34% { opacity: 0; } 50%, 78% { opacity: 1; } 94%, 100% { opacity: 0; } }
-@keyframes rl-ga { 0%, 34% { opacity: 1; } 50%, 78% { opacity: 0; } 94%, 100% { opacity: 1; } }
-@keyframes rl-b  { 0% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes rl-gb { 0% { opacity: 0; } 100% { opacity: 1; } }
+  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%);
+  animation: rl-p1 2s linear infinite both; }
+.vh__lights .rl-p2 { animation-name: rl-p2; }
+.vh__lights .rl-p3 { animation-name: rl-p3; }
+.vh__lights .rl-p4 { animation-name: rl-p4; }
+.vh__lights .rl-b { animation-name: rl-b; animation-timing-function: ease-in-out; animation-direction: alternate; }
+.vh__lights.is-paused i { animation-play-state: paused; }
+/* opacity 1 = light off. Each change takes a few percent of the cycle (roughly 50 to 100 ms): quick, never a hard cut. */
+@keyframes rl-p1 { 0%, 18% { opacity: 0; } 21%, 27% { opacity: 1; } 30%, 52% { opacity: 0; } 55%, 60% { opacity: 1; } 63%, 100% { opacity: 0; } }
+@keyframes rl-p2 { 0%, 8% { opacity: 1; } 11%, 40% { opacity: 0; } 43%, 47% { opacity: 1; } 50%, 58% { opacity: 0; } 61%, 66% { opacity: 1; } 69%, 97% { opacity: 0; } 100% { opacity: 1; } }
+@keyframes rl-p3 { 0%, 30% { opacity: 0; } 33%, 70% { opacity: 1; } 73%, 78% { opacity: 0; } 81%, 86% { opacity: 1; } 89%, 100% { opacity: 0; } }
+@keyframes rl-p4 { 0%, 3% { opacity: 0; } 6%, 10% { opacity: 1; } 13%, 22% { opacity: 0; } 25%, 28% { opacity: 1; } 31%, 45% { opacity: 0; } 48%, 52% { opacity: 1; } 55%, 70% { opacity: 0; } 73%, 76% { opacity: 1; } 79%, 100% { opacity: 0; } }
+@keyframes rl-b { 0% { opacity: 0; } 100% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .vh__lights { display: none; } }

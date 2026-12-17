@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-arabic-arabic-400-normal.woff2">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=9ab18d20c5">
+<link rel="stylesheet" href="mn/minimalism.css?v=b05145e861">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -305,7 +305,7 @@
   window.addEventListener('pageshow', function (e) { if (e.persisted) clear(); });
 })();
 
-/* Home page photo: some rack lights fade off and on at their own slow pace, like a working data centre.
+/* Home page photo: rack lights flicker on and off like disk and network activity lights; a few breathe slowly.
    Positions and colours come from assets/hero/lights.js (pixels of the 2560 x 1440 photo). The layer is laid
    over the photo exactly as the photo is cropped (object-fit: cover and its object-position), under the dark veil.
    Nothing happens when the visitor asks for reduced motion, or without JavaScript. */
@@ -326,9 +326,7 @@
     for (var i = 0; i < data.length; i++) {
       var d = data[i];
       var pos = '--x:' + d[0] + ';--y:' + d[1] + ';--w:' + d[2] + ';--h:' + d[3] + ';';
-      var t = 'animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's';
-      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';' + t + '"></i>' +
-              '<b class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[8] + ';' + t + '"></b>';
+      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's"></i>';
     }
     layer.innerHTML = html;
     clip.appendChild(layer);
