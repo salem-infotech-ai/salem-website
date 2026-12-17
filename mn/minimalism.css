@@ -509,3 +509,21 @@ p.product-logo { margin-bottom: var(--space-2); }
 .ext-toast { align-items: flex-start; }
 .ext-toast .mn-toast__message { padding-top: 2px; }
 .ext-toast__bar { display: flex; align-items: center; gap: var(--space-1); flex: none; }
+
+/* v82: rack lights on the home page photo fade off and on slowly (layer built by site.js from assets/hero/lights.js).
+   Each light has a soft cover in the colour of the rack around it: cover faded in = light off, faded out = the photo's
+   own light shows. The layer sits between the photo and the dark veil, so it is dimmed exactly like the photo. */
+.vh__lights { position: absolute; left: 0; top: 0; z-index: -2; overflow: hidden; pointer-events: none; }
+.vh__lights-layer { position: absolute; width: calc(2560px * var(--s)); height: calc(1440px * var(--s)); }
+[dir="rtl"] .vh__lights-layer { transform: scaleX(-1); }
+.vh__lights i { position: absolute; display: block;
+  left: calc((var(--x) - 5) * var(--s) * 1px); top: calc((var(--y) - 5) * var(--s) * 1px);
+  width: calc((var(--w) + 10) * var(--s) * 1px); height: calc((var(--h) + 10) * var(--s) * 1px);
+  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%);
+  opacity: 0; animation: rl-a 9s ease-in-out infinite both; will-change: opacity; }
+.vh__lights .rl-b { animation-name: rl-b; animation-direction: alternate; }
+.vh__lights.is-paused i { animation-play-state: paused; }
+/* a: on most of the time, now and then fades out and back.  b: slow breathing between bright and dim. */
+@keyframes rl-a { 0%, 56% { opacity: 0; } 68%, 84% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rl-b { 0% { opacity: 0; } 100% { opacity: .85; } }
+@media (prefers-reduced-motion: reduce) { .vh__lights { display: none; } }

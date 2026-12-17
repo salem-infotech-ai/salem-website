@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-arabic-arabic-400-normal.woff2">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=46ad64d712">
+<link rel="stylesheet" href="mn/minimalism.css?v=caa13b50a0">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -34,6 +34,7 @@
 <main id="main" tabindex="-1">
 <section class="vh" aria-labelledby="hero-title">
   <img class="vh__bg" src="assets/hero/datacentre-1280.webp" srcset="assets/hero/datacentre-800.webp 800w, assets/hero/datacentre-1280.webp 1280w, assets/hero/datacentre-2560.webp 2560w" sizes="100vw" alt="" fetchpriority="high" width="1280" height="720">
+  <script src="assets/hero/lights.js" defer></script>
   <div class="vh__veil"></div>
   <div class="vh__lead"><div class="wrap">
     <h1 class="vh__title" id="hero-title" lang="en" dir="ltr"><span>AI-Driven.</span> <span>Quantum-Ready.</span> <span>Enterprise-Focused.</span></h1>
@@ -362,6 +363,62 @@
   // Coming back with the browser's Back button: no stale toast.
   window.addEventListener('pageshow', function (e) { if (e.persisted) clear(); });
 })();
+
+/* Home page photo: some rack lights fade off and on at their own slow pace, like a working data centre.
+   Positions and colours come from assets/hero/lights.js (pixels of the 2560 x 1440 photo). The layer is laid
+   over the photo exactly as the photo is cropped (object-fit: cover and its object-position), under the dark veil.
+   Nothing happens when the visitor asks for reduced motion, or without JavaScript. */
+(function () {
+  var img = document.querySelector('.vh__bg');
+  if (!img) return;
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  function start() {
+    var data = window.SI_RACK_LIGHTS;
+    if (!data || !data.length) return;
+    var IW = 2560, IH = 1440;
+    var clip = document.createElement('div');
+    clip.className = 'vh__lights';
+    clip.setAttribute('aria-hidden', 'true');
+    var layer = document.createElement('div');
+    layer.className = 'vh__lights-layer';
+    var html = '';
+    for (var i = 0; i < data.length; i++) {
+      var d = data[i];
+      var pos = '--x:' + d[0] + ';--y:' + d[1] + ';--w:' + d[2] + ';--h:' + d[3] + ';';
+      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's"></i>';
+    }
+    layer.innerHTML = html;
+    clip.appendChild(layer);
+    img.parentNode.insertBefore(clip, img.nextSibling);
+    var rtl = document.documentElement.getAttribute('dir') === 'rtl';
+    function place() {
+      var bw = img.clientWidth, bh = img.clientHeight;
+      if (!bw || !bh) return;
+      var s = Math.max(bw / IW, bh / IH);
+      var op = (getComputedStyle(img).objectPosition || '50% 50%').split(' ');
+      var px = parseFloat(op[0]) / 100, py = parseFloat(op[1] || '50%') / 100;
+      if (isNaN(px)) px = 0.5;
+      if (isNaN(py)) py = 0.5;
+      var ox = (bw - IW * s) * px, oy = (bh - IH * s) * py;
+      clip.style.top = img.offsetTop + 'px';
+      clip.style.width = bw + 'px';
+      clip.style.height = bh + 'px';
+      layer.style.setProperty('--s', s);
+      layer.style.top = oy + 'px';
+      layer.style.left = (rtl ? bw - ox - IW * s : ox) + 'px';
+    }
+    place();
+    window.addEventListener('resize', place);
+    // Pause while the photo is off screen.
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) {
+        clip.classList.toggle('is-paused', !e[0].isIntersecting);
+      }).observe(img);
+    }
+  }
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
+})();
+
 </script>
 </body>
 </html>
