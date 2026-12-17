@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-arabic-arabic-400-normal.woff2">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=e2de4a179c">
+<link rel="stylesheet" href="mn/minimalism.css?v=46ad64d712">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -48,8 +48,9 @@
     </div>
       <div class="mn-card">
         <div class="mn-card__body">
-          <h3 class="mn-h3">لا توجد وظائف متاحة حاليًا</h3>
-          <p class="card-text prose">رغم عدم وجود وظائف محددة شاغرة في الوقت الحالي، نحرص دائمًا على التواصل مع المتخصصين الموهوبين الذين يشاركوننا شغفنا بالابتكار والتميز.</p>
+          <h3 class="mn-h3">الوظائف المتاحة على LinkedIn</h3>
+          <p class="card-text prose">ننشر جميع الوظائف الشاغرة على صفحتنا في LinkedIn، ويمكنكم التقديم من هناك. إذا لم تجدوا وظائف معروضة هناك، فلا توجد لدينا وظائف شاغرة حاليًا.</p>
+          <div class="actions"><a class="mn-button mn-button--primary" href="https://www.linkedin.com/company/salem-infotech-inc/jobs/" rel="noopener" data-external-notice="أنتم تغادرون saleminfotech.com إلى LinkedIn، وهو موقع خارجي لا تتحكم فيه Salem Infotech." data-external-go="انتقل الآن" data-external-stay="البقاء في هذه الصفحة">عرض الوظائف المتاحة على LinkedIn <svg class="mn-icon mn-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></svg></a></div>
         </div>
       </div>
   </div>
@@ -71,7 +72,7 @@
   <div class="wrap">
     <div class="cta__inner">
       <h2 class="mn-h1" id="cta-title">هل أنتم مستعدون للانضمام إلى فريقنا؟</h2>
-      <p class="mn-text-lg lead">لا توجد وظائف شاغرة حاليًا. أرسلوا إلينا سيرتكم الذاتية وسنتواصل معكم عندما تتوفر وظيفة مناسبة. مكاتبنا في هيرندون بولاية فرجينيا وتشيناي بالهند.</p>
+      <p class="mn-text-lg lead">لم تجدوا وظيفة مناسبة؟ أرسلوا إلينا سيرتكم الذاتية وسنتواصل معكم عندما تتوفر. مكاتبنا في هيرندون بولاية فرجينيا وتشيناي بالهند.</p>
       <div class="actions"><a class="mn-button mn-button--primary mn-button--lg" href="mailto:info@saleminfotech.com?subject=%D8%B3%D9%8A%D8%B1%D8%A9%20%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9%20%D8%A5%D9%84%D9%89%20Salem%20Infotech">أرسلوا سيرتكم الذاتية</a></div>
     </div>
   </div>
@@ -231,6 +232,58 @@
     }, { threshold: 0.4 });
     io.observe(row);
   } else { run(); }
+})();
+
+/* Links that leave for an outside website (data-external-notice): a toast says so first, then the
+   browser goes there after a few seconds. "Go now" goes at once; the close button cancels.
+   Without JavaScript the link simply works. */
+(function () {
+  var links = document.querySelectorAll('a[data-external-notice]');
+  if (!links.length) return;
+  var region = document.createElement('div');
+  region.className = 'mn-toast-region';
+  region.setAttribute('role', 'status');
+  document.body.appendChild(region);
+  var timer = null;
+  function clear() { if (timer) { clearTimeout(timer); timer = null; } region.textContent = ''; }
+  Array.prototype.forEach.call(links, function (a) {
+    a.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
+      e.preventDefault();
+      clear();
+      var toast = document.createElement('div');
+      toast.className = 'mn-toast ext-toast';
+      var msg = document.createElement('span');
+      msg.className = 'mn-toast__message';
+      msg.textContent = a.getAttribute('data-external-notice');
+      var bar = document.createElement('span');
+      bar.className = 'ext-toast__bar';
+      var go = document.createElement('a');
+      go.className = 'mn-toast__action';
+      go.href = a.href;
+      go.rel = 'noopener';
+      go.textContent = a.getAttribute('data-external-go');
+      var stay = document.createElement('button');
+      stay.type = 'button';
+      stay.className = 'mn-icon-button mn-icon-button--sm';
+      stay.setAttribute('aria-label', a.getAttribute('data-external-stay'));
+      stay.innerHTML = '<svg class="mn-icon mn-icon--sm" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>';
+      stay.addEventListener('click', function () { clear(); a.focus(); });
+      bar.appendChild(go); bar.appendChild(stay);
+      toast.appendChild(msg); toast.appendChild(bar);
+      region.appendChild(toast);
+      var hold = false;
+      toast.addEventListener('mouseenter', function () { hold = true; });
+      toast.addEventListener('mouseleave', function () { hold = false; });
+      toast.addEventListener('focusin', function () { hold = true; });
+      toast.addEventListener('focusout', function () { hold = false; });
+      (function wait() {
+        timer = setTimeout(function () { if (hold) return wait(); window.location.assign(a.href); }, 5000);
+      })();
+    });
+  });
+  // Coming back with the browser's Back button: no stale toast.
+  window.addEventListener('pageshow', function (e) { if (e.persisted) clear(); });
 })();
 </script>
 </body>
