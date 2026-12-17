@@ -510,20 +510,30 @@ p.product-logo { margin-bottom: var(--space-2); }
 .ext-toast .mn-toast__message { padding-top: 2px; }
 .ext-toast__bar { display: flex; align-items: center; gap: var(--space-1); flex: none; }
 
-/* v82: rack lights on the home page photo fade off and on slowly (layer built by site.js from assets/hero/lights.js).
-   Each light has a soft cover in the colour of the rack around it: cover faded in = light off, faded out = the photo's
-   own light shows. The layer sits between the photo and the dark veil, so it is dimmed exactly like the photo. */
+/* v82-v84: rack lights on the home page photo go off and on (layer built by site.js from assets/hero/lights.js).
+   Per light: a soft cover in the colour of the rack around it (i: shown = light off), and a glow in the light's own
+   colour added on top (b: shown = light brighter than in the photo). They run in opposite phase, so a light swings
+   from dark to bright. The layer sits between the photo and the dark veil, so it is dimmed like the photo. */
 .vh__lights { position: absolute; left: 0; top: 0; z-index: -2; overflow: hidden; pointer-events: none; }
 .vh__lights-layer { position: absolute; width: calc(2560px * var(--s)); height: calc(1440px * var(--s)); }
 [dir="rtl"] .vh__lights-layer { transform: scaleX(-1); }
-.vh__lights i { position: absolute; display: block;
+.vh__lights i, .vh__lights b { position: absolute; display: block; opacity: 0; will-change: opacity;
+  animation: rl-a 4s ease-in-out infinite both; }
+.vh__lights i {
   left: calc((var(--x) - 5) * var(--s) * 1px); top: calc((var(--y) - 5) * var(--s) * 1px);
   width: calc((var(--w) + 10) * var(--s) * 1px); height: calc((var(--h) + 10) * var(--s) * 1px);
-  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%);
-  opacity: 0; animation: rl-a 9s ease-in-out infinite both; will-change: opacity; }
-.vh__lights .rl-b { animation-name: rl-b; animation-direction: alternate; }
-.vh__lights.is-paused i { animation-play-state: paused; }
-/* a: on most of the time, now and then fades out and back.  b: breathing between bright and dim. Each cycle lasts 3 to 5 seconds. */
-@keyframes rl-a { 0%, 56% { opacity: 0; } 68%, 84% { opacity: 1; } 100% { opacity: 0; } }
-@keyframes rl-b { 0% { opacity: 0; } 100% { opacity: .85; } }
+  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%); }
+.vh__lights b {
+  left: calc((var(--x) - 6) * var(--s) * 1px); top: calc((var(--y) - 6) * var(--s) * 1px);
+  width: calc((var(--w) + 12) * var(--s) * 1px); height: calc((var(--h) + 12) * var(--s) * 1px);
+  background: radial-gradient(closest-side, #fff 0%, var(--c) 22%, rgb(40 120 255 / .75) 42%, rgb(30 100 255 / .25) 70%, transparent 100%);
+  mix-blend-mode: screen; animation-name: rl-ga; }
+.vh__lights i.rl-b { animation-name: rl-b; animation-direction: alternate; }
+.vh__lights b.rl-b { animation-name: rl-gb; animation-direction: alternate; }
+.vh__lights.is-paused i, .vh__lights.is-paused b { animation-play-state: paused; }
+/* a: bright, fades to dark, rests, comes back.  b: breathes from dark to bright and back. Each cycle lasts 3 to 5 seconds. */
+@keyframes rl-a  { 0%, 34% { opacity: 0; } 50%, 78% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes rl-ga { 0%, 34% { opacity: 1; } 50%, 78% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes rl-b  { 0% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes rl-gb { 0% { opacity: 0; } 100% { opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { .vh__lights { display: none; } }

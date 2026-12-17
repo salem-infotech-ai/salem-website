@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.saleminfotech.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=c60a6acfdc">
+<link rel="stylesheet" href="mn/minimalism.css?v=9ab18d20c5">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -330,7 +330,9 @@
     for (var i = 0; i < data.length; i++) {
       var d = data[i];
       var pos = '--x:' + d[0] + ';--y:' + d[1] + ';--w:' + d[2] + ';--h:' + d[3] + ';';
-      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's"></i>';
+      var t = 'animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's';
+      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';' + t + '"></i>' +
+              '<b class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[8] + ';' + t + '"></b>';
     }
     layer.innerHTML = html;
     clip.appendChild(layer);
