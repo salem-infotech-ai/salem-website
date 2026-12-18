@@ -528,3 +528,17 @@ p.product-logo { margin-bottom: var(--space-2); }
 /* opacity 1 = light off. Each change takes a few percent of the cycle (roughly 50 to 100 ms): quick, never a hard cut. */
 @keyframes rl-b { 0% { opacity: 0; } 100% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .vh__lights { display: none; } }
+
+/* v91 (his word, 18 Dec): full desktop width, and the first screen shows only the hero photo.
+   From 1024px the page and header run edge to edge with side margins of 32 to 88px (was centred at the page width).
+   Above 768px the photo and headline fill the whole first screen; "What we do" starts below it. */
+@media (min-width: 1024px) {
+  .mn-root { --site-width: 100%; --gutter: clamp(32px, 4vw, 88px); }
+  .wrap { max-width: none; padding-inline: var(--gutter); }
+  .site-header .mn-topbar { padding-inline: var(--gutter); }
+}
+@media (min-width: 769px) {
+  .vh { display: block; min-height: 0; }
+  .vh__lead { min-height: var(--vh-h); }
+  .vh__bg, .vh__veil { bottom: auto; height: var(--vh-h); }
+}
