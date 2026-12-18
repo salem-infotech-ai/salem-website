@@ -542,3 +542,14 @@ p.product-logo { margin-bottom: var(--space-2); }
   .vh__lead { min-height: var(--vh-h); }
   .vh__bg, .vh__veil { bottom: auto; height: var(--vh-h); }
 }
+
+/* v92 (his word, 18 Dec): About opens with Vision, Mission and Location side by side; Location shows the head office on a map.
+   The map opens the visitor's maps app: Apple Maps on Apple devices, the default app (Google Maps, Waze...) on Android, Google Maps elsewhere. */
+.about-intro { gap: var(--space-6) var(--space-8); }
+.hq-map { display: block; border: 1px solid var(--border); border-radius: var(--radius-md); overflow: hidden; }
+.hq-map img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; }
+.mn-root a.hq-map:hover { border-color: var(--border-strong); }
+.hq-links { margin: 0; color: var(--ink-muted); }
+.hq-credit { display: block; margin-top: var(--space-1); font-size: 12px; }
+.hq-addr { display: block; }
+[dir="rtl"] .hq-addr { text-align: right; }

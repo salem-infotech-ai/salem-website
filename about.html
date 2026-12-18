@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.saleminfotech.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=9f245f3137">
+<link rel="stylesheet" href="mn/minimalism.css?v=46ed3857f6">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -34,7 +34,7 @@
 <section class="section section--first" aria-labelledby="who-we-are">
   <div class="wrap">
     <h1 class="mn-sr-only" id="page-title">About us</h1>
-    <div class="grid grid--2">
+    <div class="grid grid--3 about-intro">
       <div class="prose">
         <h2 class="mn-h1" id="who-we-are">Vision</h2>
         <p class="mn-text-lg">To be the trusted partner for organizations entering the AI and post-quantum era.</p>
@@ -42,6 +42,12 @@
       <div class="prose">
         <h2 class="mn-h1">Mission</h2>
         <p class="mn-text-lg">We help governments, universities and enterprises modernize securely, with AI and quantum-safe technology built on proven CRM and integration expertise.</p>
+      </div>
+      <div class="prose hq">
+        <h2 class="mn-h1">Location</h2>
+        <p class="mn-text-lg">Head office<span class="hq-addr" dir="ltr" lang="en">2201 Cooperative Way, Suite 600, Herndon, Virginia 20171, USA</span></p>
+        <a class="hq-map" href="https://www.google.com/maps/search/?api=1&amp;query=2201%20Cooperative%20Way%2C%20Suite%20600%2C%20Herndon%2C%20VA%2020171" rel="noopener" data-maps data-lat="38.9542271" data-lon="-77.4017207" data-name="Salem Infotech"><img src="assets/hq-map.webp" width="1200" height="800" alt="Map of our head office in Herndon, Virginia. Opens your maps app." loading="lazy"></a>
+        <p class="hq-links mn-text-sm">Open in <a href="https://www.google.com/maps/search/?api=1&amp;query=2201%20Cooperative%20Way%2C%20Suite%20600%2C%20Herndon%2C%20VA%2020171" rel="noopener" lang="en">Google Maps</a>, <a href="https://maps.apple.com/?q=Salem%20Infotech&amp;address=2201%20Cooperative%20Way%2C%20Suite%20600%2C%20Herndon%2C%20VA%2020171&amp;ll=38.9542271,-77.4017207" rel="noopener" lang="en">Apple Maps</a> or <a href="https://waze.com/ul?ll=38.9542271,-77.4017207&amp;navigate=yes" rel="noopener" lang="en">Waze</a>.<span class="hq-credit">Map &copy; <a href="https://www.openstreetmap.org/copyright" rel="noopener" lang="en">OpenStreetMap</a> contributors</span></p>
       </div>
     </div>
   </div>
@@ -367,6 +373,21 @@
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
+
+/* Head office map (About): open the visitor's own maps app. Apple devices: Apple Maps. Android: a geo: link, which opens the
+   default maps app (Google Maps, Waze or another the visitor chose). Elsewhere the link's own Google Maps address is used. */
+(function () {
+  var links = document.querySelectorAll('a[data-maps]');
+  if (!links.length) return;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var apple = !android && (/iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua));
+  Array.prototype.forEach.call(links, function (a) {
+    var lat = a.getAttribute('data-lat'), lon = a.getAttribute('data-lon'), name = a.getAttribute('data-name') || '';
+    if (apple) a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(name) + '&ll=' + lat + ',' + lon;
+    else if (android) a.href = 'geo:' + lat + ',' + lon + '?q=' + lat + ',' + lon + '(' + encodeURIComponent(name) + ')';
+  });
+})();
 </script>
 </body>
 </html>

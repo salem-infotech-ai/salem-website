@@ -22,7 +22,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="assets/fonts/noto-sans-arabic-arabic-400-normal.woff2">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=9f245f3137">
+<link rel="stylesheet" href="mn/minimalism.css?v=46ed3857f6">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -445,6 +445,21 @@
   if (document.readyState === 'complete') start(); else window.addEventListener('load', start);
 })();
 
+
+/* Head office map (About): open the visitor's own maps app. Apple devices: Apple Maps. Android: a geo: link, which opens the
+   default maps app (Google Maps, Waze or another the visitor chose). Elsewhere the link's own Google Maps address is used. */
+(function () {
+  var links = document.querySelectorAll('a[data-maps]');
+  if (!links.length) return;
+  var ua = navigator.userAgent || '';
+  var android = /Android/i.test(ua);
+  var apple = !android && (/iPhone|iPad|iPod/.test(ua) || /Macintosh/.test(ua));
+  Array.prototype.forEach.call(links, function (a) {
+    var lat = a.getAttribute('data-lat'), lon = a.getAttribute('data-lon'), name = a.getAttribute('data-name') || '';
+    if (apple) a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(name) + '&ll=' + lat + ',' + lon;
+    else if (android) a.href = 'geo:' + lat + ',' + lon + '?q=' + lat + ',' + lon + '(' + encodeURIComponent(name) + ')';
+  });
+})();
 </script>
 </body>
 </html>
