@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.saleminfotech.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=39a5e52b18">
+<link rel="stylesheet" href="mn/minimalism.css?v=8e8a3689e8">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -377,8 +377,8 @@
     }
     layer.innerHTML = html;
     // Activity lights: on (the photo) most of the time, blinking off and on again in short bursts.
-    // Every fade takes 100 ms; a blink is fade out, a short hold, fade back in. Blinks per cycle by pattern.
-    var FADE = 100, HOLD = 150, BLINK = 2 * FADE + HOLD;
+    // Every fade takes 300 ms; a blink is fade out, a short hold, fade back in. Blinks per cycle by pattern.
+    var FADE = 300, HOLD = 150, BLINK = 2 * FADE + HOLD;
     var WANT = { p1: 2, p2: 3, p3: 1, p4: 2 };
     var anims = [];
     var els = layer.children;
