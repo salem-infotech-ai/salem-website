@@ -522,7 +522,7 @@ p.product-logo { margin-bottom: var(--space-2); }
   left: calc((var(--x) - 5) * var(--s) * 1px); top: calc((var(--y) - 5) * var(--s) * 1px);
   width: calc((var(--w) + 10) * var(--s) * 1px); height: calc((var(--h) + 10) * var(--s) * 1px);
   background: radial-gradient(closest-side, var(--c) 62%, transparent 100%); }
-/* Activity lights (rl-p1 to rl-p4) are timed by site.js, every fade 300 ms; status lights breathe here. */
+/* Activity lights (rl-p1 to rl-p4) are timed by site.js, every fade 100 ms; status lights breathe here. */
 .vh__lights .rl-b { animation: rl-b 2s ease-in-out infinite alternate both; }
 .vh__lights.is-paused i { animation-play-state: paused; }
 /* opacity 1 = light off. Each change takes a few percent of the cycle (roughly 50 to 100 ms): quick, never a hard cut. */
