@@ -554,3 +554,9 @@ p.product-logo { margin-bottom: var(--space-2); }
 
 /* v93 (his word, 18 Dec): ISO/IEC 27001:2022 certification as one quiet footer line with a shield icon, on every page. */
 .footer-cert { display: inline-flex; align-items: center; gap: var(--space-2); }
+
+/* v94: Location keeps the row height of Vision and Mission: address and a small square map side by side. */
+.hq-row { display: flex; align-items: flex-start; gap: var(--space-4); }
+.hq-row > p { flex: 1 1 auto; min-width: 0; margin: 0; }
+.hq-row .hq-map { flex: 0 0 auto; width: 112px; }
+.hq-row .hq-map img { aspect-ratio: 1 / 1; }
