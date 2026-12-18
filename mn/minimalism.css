@@ -521,17 +521,10 @@ p.product-logo { margin-bottom: var(--space-2); }
 .vh__lights i { position: absolute; display: block; opacity: 0; will-change: opacity;
   left: calc((var(--x) - 5) * var(--s) * 1px); top: calc((var(--y) - 5) * var(--s) * 1px);
   width: calc((var(--w) + 10) * var(--s) * 1px); height: calc((var(--h) + 10) * var(--s) * 1px);
-  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%);
-  animation: rl-p1 2s linear infinite both; }
-.vh__lights .rl-p2 { animation-name: rl-p2; }
-.vh__lights .rl-p3 { animation-name: rl-p3; }
-.vh__lights .rl-p4 { animation-name: rl-p4; }
-.vh__lights .rl-b { animation-name: rl-b; animation-timing-function: ease-in-out; animation-direction: alternate; }
+  background: radial-gradient(closest-side, var(--c) 62%, transparent 100%); }
+/* Activity lights (rl-p1 to rl-p4) are timed by site.js, every fade 300 ms; status lights breathe here. */
+.vh__lights .rl-b { animation: rl-b 2s ease-in-out infinite alternate both; }
 .vh__lights.is-paused i { animation-play-state: paused; }
 /* opacity 1 = light off. Each change takes a few percent of the cycle (roughly 50 to 100 ms): quick, never a hard cut. */
-@keyframes rl-p1 { 0%, 18% { opacity: 0; } 21%, 27% { opacity: 1; } 30%, 52% { opacity: 0; } 55%, 60% { opacity: 1; } 63%, 100% { opacity: 0; } }
-@keyframes rl-p2 { 0%, 8% { opacity: 1; } 11%, 40% { opacity: 0; } 43%, 47% { opacity: 1; } 50%, 58% { opacity: 0; } 61%, 66% { opacity: 1; } 69%, 97% { opacity: 0; } 100% { opacity: 1; } }
-@keyframes rl-p3 { 0%, 30% { opacity: 0; } 33%, 70% { opacity: 1; } 73%, 78% { opacity: 0; } 81%, 86% { opacity: 1; } 89%, 100% { opacity: 0; } }
-@keyframes rl-p4 { 0%, 3% { opacity: 0; } 6%, 10% { opacity: 1; } 13%, 22% { opacity: 0; } 25%, 28% { opacity: 1; } 31%, 45% { opacity: 0; } 48%, 52% { opacity: 1; } 55%, 70% { opacity: 0; } 73%, 76% { opacity: 1; } 79%, 100% { opacity: 0; } }
 @keyframes rl-b { 0% { opacity: 0; } 100% { opacity: .9; } }
 @media (prefers-reduced-motion: reduce) { .vh__lights { display: none; } }

@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.saleminfotech.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=b05145e861">
+<link rel="stylesheet" href="mn/minimalism.css?v=8e8a3689e8">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -325,9 +325,33 @@
     for (var i = 0; i < data.length; i++) {
       var d = data[i];
       var pos = '--x:' + d[0] + ';--y:' + d[1] + ';--w:' + d[2] + ';--h:' + d[3] + ';';
-      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's"></i>';
+      var timing = d[5] === 'b' ? 'animation-duration:' + d[6] + 's;animation-delay:' + d[7] + 's' : '';
+      html += '<i class="rl-' + d[5] + '" style="' + pos + '--c:#' + d[4] + ';' + timing + '"></i>';
     }
     layer.innerHTML = html;
+    // Activity lights: on (the photo) most of the time, blinking off and on again in short bursts.
+    // Every fade takes 300 ms; a blink is fade out, a short hold, fade back in. Blinks per cycle by pattern.
+    var FADE = 300, HOLD = 150, BLINK = 2 * FADE + HOLD;
+    var WANT = { p1: 2, p2: 3, p3: 1, p4: 2 };
+    var anims = [];
+    var els = layer.children;
+    function rnd(n) { var x = Math.sin(n * 12.9898) * 43758.5453; return x - Math.floor(x); }
+    if (els.length && els[0].animate) {
+      for (var j = 0; j < data.length; j++) {
+        var k = data[j][5];
+        if (k === 'b') continue;
+        var D = data[j][6] * 1000;
+        var n = Math.max(1, Math.min(WANT[k] || 1, Math.floor(D / (BLINK + 250))));
+        var slot = D / n, frames = [{ offset: 0, opacity: 0 }];
+        for (var b = 0; b < n; b++) {
+          var t = slot * b + rnd(j * 7 + b) * (slot - BLINK - 50);
+          frames.push({ offset: t / D, opacity: 0 }, { offset: (t + FADE) / D, opacity: 1 },
+                      { offset: (t + FADE + HOLD) / D, opacity: 1 }, { offset: (t + BLINK) / D, opacity: 0 });
+        }
+        frames.push({ offset: 1, opacity: 0 });
+        anims.push(els[j].animate(frames, { duration: D, delay: data[j][7] * 1000, iterations: Infinity, easing: 'linear' }));
+      }
+    }
     clip.appendChild(layer);
     img.parentNode.insertBefore(clip, img.nextSibling);
     var rtl = document.documentElement.getAttribute('dir') === 'rtl';
@@ -352,7 +376,9 @@
     // Pause while the photo is off screen.
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function (e) {
-        clip.classList.toggle('is-paused', !e[0].isIntersecting);
+        var on = e[0].isIntersecting;
+        clip.classList.toggle('is-paused', !on);
+        for (var a = 0; a < anims.length; a++) { if (on) anims[a].play(); else anims[a].pause(); }
       }).observe(img);
     }
   }
