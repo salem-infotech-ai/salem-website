@@ -21,7 +21,7 @@
 <meta property="og:image" content="https://www.saleminfotech.com/assets/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <!-- mn:head kind=app -->
-<link rel="stylesheet" href="mn/minimalism.css?v=25fd13e509">
+<link rel="stylesheet" href="mn/minimalism.css?v=3d2693440a">
 <!-- /mn:head -->
 </head>
 <body class="mn-root">
@@ -41,6 +41,23 @@
       <a class="mn-button mn-button--primary mn-button--lg" href="mailto:info@saleminfotech.com?subject=Hable%20con%20nosotros">Hable con nosotros</a>
         <a class="vh__link" href="about.es.html">Acerca de Salem Infotech</a>
     </div>
+    <div class="vh__logos" role="region" aria-label="Clientes"><div class="vh__logos-track">
+    <ul>
+      <li><img src="assets/clients/Maryland1.webp" alt="Maryland Health Benefit Exchange" width="150" height="78"></li>
+      <li><img src="assets/clients/umd.svg" alt="University of Maryland" width="314" height="50"></li>
+      <li><img src="assets/clients/umgc.svg" alt="University of Maryland Global Campus" width="364" height="68"></li>
+      <li><img src="assets/clients/md-doit.webp" alt="Maryland Department of Information Technology" width="515" height="160"></li>
+      <li><img src="assets/clients/md-health.webp" alt="Maryland Department of Health" width="543" height="160"></li>
+      <li><img class="logo--tall" src="assets/clients/md-dhs.webp" alt="Maryland Department of Human Services" width="273" height="240"></li>
+      <li class="logos__mark"><img src="assets/clients/md-mark.webp" alt="" width="116" height="80"><span lang="en">Maryland Department of General Services</span></li>
+      <li><img class="logo--tall" src="assets/clients/baltimore-county.svg" alt="Baltimore County, Maryland" width="150" height="150"></li>
+      <li><img src="assets/clients/rane-group.webp" alt="Rane" width="239" height="160"></li>
+      <li><img src="assets/clients/vmrf.webp" alt="Vinayaka Mission's Research Foundation" width="480" height="129"></li>
+      <li><img src="assets/clients/medditour.webp" alt="MeddiTour" width="1048" height="304"></li>
+      <li><img src="assets/clients/arogyanow.webp" alt="ArogyaNow" width="214" height="74"></li>
+      <li><img src="assets/clients/fitsys.webp" alt="Fitsys India" width="339" height="100"></li>
+    </ul>
+    </div></div>
   </div></div>
   <nav class="vh__svc" aria-labelledby="hero-svc-title"><div class="wrap">
     <h2 class="mn-h1 vh__label" id="hero-svc-title">Lo que hacemos</h2>
@@ -79,28 +96,6 @@
   </div>
 </section>
 
-<section class="section" aria-labelledby="clients">
-  <div class="wrap">
-    <div class="section__head">
-      <h2 class="mn-h1" id="clients">Clientes</h2>
-    </div>
-    <ul class="logos">
-      <li><img class="logo--zoom" src="assets/clients/Maryland1.webp" alt="Maryland Health Benefit Exchange" loading="lazy" width="150" height="78"></li>
-      <li><img src="assets/clients/umd.svg" alt="University of Maryland" loading="lazy" width="314" height="50"></li>
-      <li><img src="assets/clients/umgc.svg" alt="University of Maryland Global Campus" loading="lazy" width="364" height="68"></li>
-      <li><img src="assets/clients/md-doit.webp" alt="Maryland Department of Information Technology" loading="lazy" width="515" height="160"></li>
-      <li><img src="assets/clients/md-health.webp" alt="Maryland Department of Health" loading="lazy" width="543" height="160"></li>
-      <li><img class="logo--tall" src="assets/clients/md-dhs.webp" alt="Maryland Department of Human Services" loading="lazy" width="273" height="240"></li>
-      <li class="logos__mark"><img src="assets/clients/md-mark.webp" alt="" loading="lazy" width="116" height="80"><span lang="en">Maryland Department of General Services</span></li>
-      <li><img class="logo--tall" src="assets/clients/baltimore-county.svg" alt="Baltimore County, Maryland" loading="lazy" width="150" height="150"></li>
-      <li><img src="assets/clients/rane-group.webp" alt="Rane" loading="lazy" width="239" height="160"></li>
-      <li><img src="assets/clients/vmrf.webp" alt="Vinayaka Mission's Research Foundation" loading="lazy" width="480" height="129"></li>
-      <li><img src="assets/clients/medditour.webp" alt="MeddiTour" loading="lazy" width="1048" height="304"></li>
-      <li><img src="assets/clients/arogyanow.webp" alt="ArogyaNow" loading="lazy" width="214" height="74"></li>
-      <li><img src="assets/clients/fitsys.webp" alt="Fitsys India" loading="lazy" width="339" height="100"></li>
-    </ul>
-  </div>
-</section>
 
 <section class="section" aria-labelledby="partners">
   <div class="wrap">
@@ -458,6 +453,68 @@
     if (apple) a.href = 'https://maps.apple.com/?q=' + encodeURIComponent(name) + '&ll=' + lat + ',' + lon;
     else if (android) a.href = 'geo:' + lat + ',' + lon + '?q=' + lat + ',' + lon + '(' + encodeURIComponent(name) + ')';
   });
+})();
+
+/* v97: the client logo band in the hero. It rolls on its own (right to left; left to right in Arabic).
+   Visitors can drag it with a finger or the mouse; it glides a little after they let go and rolls again about 2 seconds later.
+   A mouse pointing at it pauses it. Vertical swipes scroll the page. People who ask for less motion get a still row. */
+(function () {
+  var band = document.querySelector('.vh__logos');
+  if (!band) return;
+  var track = band.querySelector('.vh__logos-track'), a = track.querySelector('ul');
+  var b = a.cloneNode(true); b.setAttribute('aria-hidden', 'true');
+  b.querySelectorAll('img').forEach(function (i) { i.alt = ''; });
+  track.appendChild(b);                                        /* second copy makes the loop seamless */
+  band.querySelectorAll('img').forEach(function (i) { i.draggable = false; });
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  var SPEED = 45, RESUME = 2000, FRICTION = 0.92;              /* px a second; ms before rolling again; glide slowdown */
+  var dir = document.documentElement.dir === 'rtl' ? 1 : -1;
+  var x = 0, half = 1, v = 0, last = 0, hover = false, drag = null, resumeAt = 0, visible = true;
+  function measure() { half = a.getBoundingClientRect().width || 1; }
+  function paint() { while (x <= -half) x += half; while (x > 0) x -= half; track.style.transform = 'translate3d(' + x + 'px,0,0)'; }
+  function frame(t) {
+    var dt = last ? Math.min(64, t - last) : 16; last = t;
+    if (visible && !drag) {
+      if (Math.abs(v) > 0.02) { x += v * dt; v *= Math.pow(FRICTION, dt / 16); }
+      else if (!hover && t >= resumeAt) x += dir * SPEED * dt / 1000;
+      paint();
+    }
+    requestAnimationFrame(frame);
+  }
+  band.addEventListener('pointerdown', function (e) {
+    if (e.pointerType === 'mouse' && e.button !== 0) return;
+    drag = { id: e.pointerId, x: e.clientX, y: e.clientY, t: performance.now(), moved: false, decided: e.pointerType === 'mouse' };
+    v = 0;
+  });
+  band.addEventListener('pointermove', function (e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    var dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (!drag.decided) {
+      if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+      if (Math.abs(dy) > Math.abs(dx)) { drag = null; return; }
+      drag.decided = true;
+    }
+    if (!drag.moved) { drag.moved = true; band.classList.add('is-dragging'); try { band.setPointerCapture(e.pointerId); } catch (err) {} }
+    var now = performance.now(), dt = Math.max(1, now - drag.t);
+    x += dx; v = 0.8 * (dx / dt) + 0.2 * v;
+    drag.x = e.clientX; drag.y = e.clientY; drag.t = now;
+    paint();
+  });
+  function end(e) {
+    if (!drag || (e && e.pointerId !== drag.id)) return;
+    if (performance.now() - drag.t > 80) v = 0;
+    v = Math.max(-3, Math.min(3, v));
+    drag = null; band.classList.remove('is-dragging');
+    resumeAt = performance.now() + RESUME;
+  }
+  band.addEventListener('pointerup', end);
+  band.addEventListener('pointercancel', end);
+  band.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hover = true; });
+  band.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') { hover = false; resumeAt = Math.max(resumeAt, performance.now() + 300); } });
+  if ('IntersectionObserver' in window) new IntersectionObserver(function (en) { visible = en[0].isIntersecting; last = 0; }).observe(band);
+  measure(); window.addEventListener('load', measure); window.addEventListener('resize', measure);
+  requestAnimationFrame(frame);
 })();
 </script>
 </body>

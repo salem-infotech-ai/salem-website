@@ -560,3 +560,29 @@ p.product-logo { margin-bottom: var(--space-2); }
 .hq-row > p { flex: 1 1 auto; min-width: 0; margin: 0; }
 .hq-row .hq-map { flex: 0 0 auto; width: 112px; }
 .hq-row .hq-map img { aspect-ratio: 1 / 1; }
+
+/* v97: client logos rolling across the hero under the two buttons (no visible label; the region is named for screen readers).
+   Light grey on the dark photo: invert turns dark marks light; screen on the band makes the black left by white logo backgrounds disappear. */
+.vh__logos { position: relative; direction: ltr; margin-top: var(--space-12); width: 100vw; margin-inline: calc(50% - 50vw); overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mix-blend-mode: screen; cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+.vh__logos.is-dragging { cursor: grabbing; }
+.vh__logos-track { display: flex; width: max-content; will-change: transform; }
+.vh__logos ul { display: flex; flex-wrap: nowrap; list-style: none; margin: 0; padding: 0; }
+.vh__logos li { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; height: 64px; padding: 0 var(--space-8); }
+.vh__logos img { display: block; height: 36px; width: auto; max-width: 170px; object-fit: contain; filter: grayscale(1) invert(1) brightness(1.1) opacity(.7); -webkit-user-drag: none; pointer-events: none; }
+.vh__logos img.logo--tall { height: 48px; }
+.vh__logos li.logos__mark { gap: 2px; color: rgba(255,255,255,.7); font: 500 11px/14px var(--font-family, Figtree), system-ui, sans-serif; text-align: center; }
+.vh__logos li.logos__mark img { height: 26px; }
+.vh__logos li.logos__mark span { max-width: 170px; }
+@media (max-width: 768px) {
+  .vh__logos { margin-top: var(--space-8); -webkit-mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent); }
+  .vh__logos li { height: 48px; padding: 0 var(--space-5); }
+  .vh__logos img { height: 26px; max-width: 120px; }
+  .vh__logos img.logo--tall { height: 34px; }
+  .vh__logos li.logos__mark { font-size: 9px; line-height: 11px; }
+  .vh__logos li.logos__mark img { height: 18px; }
+  .vh__logos li.logos__mark span { max-width: 120px; }
+}
+@media (prefers-reduced-motion: reduce) { .vh__logos { width: auto; margin-inline: 0; -webkit-mask-image: none; mask-image: none; cursor: auto; } .vh__logos-track { transform: none !important; } .vh__logos-track > ul + ul { display: none; } .vh__logos ul { flex-wrap: wrap; } }
